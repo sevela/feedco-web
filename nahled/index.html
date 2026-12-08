@@ -113,7 +113,7 @@ mark { background: transparent; color: var(--text); }
 em { font-style: italic; }
 
 /* odkazy v textu – light odstín + podtržení, hover zesílí */
-.module-text a, .note a, .section-intro a, .faq-a a, .privacy-note a, .ft-legal a {
+.module-text a, .note a, .section-intro a, .faq-a a, .privacy-note a, .ft-legal a, .hint-text a {
   color: var(--accent-l);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -819,6 +819,47 @@ pre.code .c-dim { color: #B3DE79; }
 .tab[aria-selected="true"] { border-color: var(--brand); }
 .prompt::before, .prompt::after { color: var(--brand); }
 
+/* hero vizuál: okno asistenta → MCP → Feedco API → Helios (vzor okna z ethel.cz) */
+#home { min-height: max(calc(84svh - 65px), 660px); }
+.hero-visual::after { display: none; }
+/* vizuál drží pravý okraj obsahu a nezasahuje do textového sloupce */
+.hero-visual { left: max(54%, calc(50% + 20px)); right: max(32px, calc((100vw - var(--content-max)) / 2 + 32px)); justify-content: flex-end; }
+#home .lede, #home .body-text { max-width: min(470px, 46vw); }
+.hero-demo { width: min(100%, 480px); display: flex; flex-direction: column; }
+.demo-win { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: 0 18px 48px rgba(23, 43, 56, 0.078); overflow: hidden; }
+.demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: var(--bg-alt); border-bottom: 1px solid var(--border); font-size: 12.5px; font-weight: 550; color: var(--text-2); }
+.demo-chip { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 999px; background: var(--accent-tint); color: var(--brand); font-size: 11.5px; font-weight: 650; }
+.demo-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.demo-chat { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 14px; font-size: 14px; line-height: 1.6; }
+.demo-chat p { margin: 0; }
+.demo-user { align-self: flex-end; max-width: 85%; background: #EAF3DD; border-radius: 10px 10px 2px 10px; padding: 9px 12px; }
+.demo-tool { display: flex; align-items: center; gap: 7px; font: 400 12px/1.5 var(--font-code); color: var(--text-2); }
+.demo-tool::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+.demo-answer table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.demo-answer th { text-align: left; font-weight: 400; color: var(--text-2); }
+.demo-answer th, .demo-answer td { padding: 8px 6px 8px 0; border-bottom: 1px solid var(--border); }
+.demo-answer tr:last-child td { border-bottom: 0; }
+.demo-answer .num { text-align: right; white-space: nowrap; padding-right: 0; }
+.demo-status { padding: 9px 14px; background: var(--bg-alt); border-top: 1px solid var(--border); font-size: 12px; color: var(--text-2); }
+.demo-hop { position: relative; align-self: center; width: 2px; height: 30px; background: var(--accent); }
+.demo-hop span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font: 700 10.5px/1 var(--font-body); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; color: var(--brand); }
+.demo-api { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 10px; background: var(--ink); color: #EDF3F6; font: 400 12.5px/1.5 var(--font-code); }
+.demo-api b { font-weight: 400; color: #B3DE79; }
+.demo-api .ok { color: #B3DE79; white-space: nowrap; }
+.demo-helios { align-self: center; display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 10px; background: var(--card); border: 1.5px solid var(--brand); font-size: 15px; font-weight: 650; color: var(--text); }
+.demo-helios svg { width: 20px; height: 20px; fill: none; stroke: var(--brand); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 820px) {
+  #home { min-height: 0; }
+  #home .lede, #home .body-text { max-width: none; }
+  .hero-visual { padding: 0 20px; }
+  .hero-demo { width: 100%; max-width: 480px; margin: 0 auto; }
+}
+
+/* odkaz na Ethel */
+.ethel-box { display: flex; align-items: center; justify-content: space-between; gap: 20px 32px; flex-wrap: wrap; max-width: 780px; margin-top: 44px !important; padding: 24px 26px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.ethel-box > div { flex: 1 1 380px; min-width: 0; }
+.ethel-box .module-text { margin-top: 6px; }
+
 /* patička: tmavá inkoustová plocha, limetka zůstává */
 footer {
   --text: #EDF3F6; --text-2: #C9D6DE; --text-3: #A8BAC6;
@@ -853,53 +894,34 @@ footer {
 <!-- ============================== HERO ============================== -->
 <section id="home">
   <div class="hero-visual">
-    <svg class="hero-art" viewBox="0 0 520 520" role="img" aria-label="Feedco obousměrně propojuje Helios Inuvio s aplikacemi a AI asistenty; feedy dodavatelů se do něj jen načítají">
-         <defs>
-          <radialGradient id="coreG" cx="50%" cy="34%" r="76%">
-           <stop offset="0%" stop-color="#ffffff"/><stop offset="62%" stop-color="#f8fbf4"/><stop offset="100%" stop-color="#eef5e4"/>
-          </radialGradient>
-          <radialGradient id="glowG">
-           <stop offset="55%" stop-color="#86bf3a" stop-opacity="0"/>
-           <stop offset="76%" stop-color="#86bf3a" stop-opacity=".16"/>
-           <stop offset="100%" stop-color="#86bf3a" stop-opacity="0"/>
-          </radialGradient>
-         </defs>
-
-         <g><rect class="nodebox" x="20" y="38" width="128" height="78" rx="14"/>
-            <g class="i-code2" transform="translate(70.5,54.5) scale(1.125)"><path class="ico" d="M8.6 4.6 3.2 12l5.4 7.4"/><path class="ico" d="M15.4 4.6 20.8 12l-5.4 7.4"/><path class="ico" d="M13.6 3 10.4 21"/></g><text class="nname" x="84" y="100" text-anchor="middle">Aplikace</text></g>
-         <g><rect class="nodebox" x="196" y="38" width="128" height="78" rx="14"/>
-            <g class="i-doc2" transform="translate(246.27500021457672,54.50000013411045) scale(1.125)"><path class="ico" d="M6 3.6a1.6 1.6 0 0 1 1.6-1.6h6.2l4.6 4.6v13.8a1.6 1.6 0 0 1-1.6 1.6H7.6A1.6 1.6 0 0 1 6 20.4z"/><path class="ico" d="M13.4 2v4.2a1.4 1.4 0 0 0 1.4 1.4h3.6"/><path class="ico" d="M9.2 13.4h6M9.2 17h4"/></g><text class="nname" x="260" y="100" text-anchor="middle">Feedy</text></g>
-         <g><rect class="nodebox" x="372" y="38" width="128" height="78" rx="14"/>
-            <g class="i-chat2" transform="translate(422.5,54.5) scale(1.125)"><path class="ico" d="M4.2 4.6h15.6a1.8 1.8 0 0 1 1.8 1.8v9.2a1.8 1.8 0 0 1-1.8 1.8H11l-4.6 3.6v-3.6H4.2a1.8 1.8 0 0 1-1.8-1.8V6.4a1.8 1.8 0 0 1 1.8-1.8z"/><path class="ico" d="M8 11h.01M12 11h.01M16 11h.01"/></g><text class="nname" x="436" y="100" text-anchor="middle">AI asistenti</text></g>
-
-         <!-- obousměrné spoje mají dvě samostatné linky, jednu na každý směr -->
-         <path class="wire" d="M 89 116 C 89 133.5, 93 142.81, 101.45 152.38 C 109.9 161.94, 119.71 167.12, 132.52 172.37 C 145.33 177.62, 159.05 181.53, 172.13 186.09 C 185.21 190.65, 198.9 196.62, 208.15 204.12"/>
-         <path class="wire" d="M 79 116 C 79 133.5, 85.5 149.44, 93.96 159 C 102.41 168.56, 115.92 176.38, 128.73 181.63 C 141.54 186.88, 155.76 190.97, 168.84 195.53 C 181.92 200.1, 192.6 204.38, 201.85 211.88"/>
-         <path class="wire" d="M 260 116 L 260 180"/>
-         <path class="wire" d="M 431 116 C 431 133.5, 427 142.81, 418.55 152.38 C 410.1 161.94, 400.29 167.12, 387.48 172.37 C 374.67 177.62, 360.95 181.53, 347.87 186.09 C 334.79 190.65, 321.1 196.62, 311.85 204.12"/>
-         <path class="wire" d="M 441 116 C 441 133.5, 434.5 149.44, 426.04 159 C 417.59 168.56, 404.08 176.38, 391.27 181.63 C 378.46 186.88, 364.24 190.97, 351.16 195.53 C 338.08 200.1, 327.4 204.38, 318.15 211.88"/>
-         <path class="wire" d="M 265 340 L 265 400"/>
-         <path class="wire" d="M 255 340 L 255 400"/>
-
-         <circle class="packet w1" r="3"/><circle class="packet w2" r="3"/>
-         <circle class="packet w3" r="3"/>
-         <circle class="packet w4" r="3"/><circle class="packet w5" r="3"/>
-         <circle class="packet w6" r="3"/><circle class="packet w7" r="3"/>
-
-         <circle class="glow" cx="260" cy="260" r="148"/>
-         <circle class="ring2" cx="260" cy="260" r="116"/>
-         <circle class="ring" cx="260" cy="260" r="102" stroke-dasharray="2 13"/>
-         <circle class="coreC" cx="260" cy="260" r="78"/>
-         <g class="mark" transform="translate(220.5,294.8)">
-           <text class="fmark" x="0" y="0" font-size="102">f</text>
-           <circle class="fdot" cx="64" cy="-10.38" r="12.25"/>
-         </g>
-
-         <g class="is-target helios">
-           <rect class="nodebox" x="150" y="400" width="220" height="82" rx="16"/>
-           <g class="i-db2" transform="translate(186.73863983154297,426) scale(1.25)"><ellipse class="ico" cx="12" cy="5.6" rx="8" ry="3.1"/><path class="ico" d="M4 5.6v12.8c0 1.72 3.58 3.1 8 3.1s8-1.38 8-3.1V5.6"/><path class="ico" d="M20 12c0 1.72-3.58 3.1-8 3.1S4 13.72 4 12"/></g><text class="nname" x="230.73863983154297" y="446.9090909957886" text-anchor="start">Helios Inuvio</text>
-         </g>
-        </svg>
+    <div class="hero-demo" role="img" aria-label="Ukázka: asistent se přes Feedco MCP a Feedco API zeptá Heliosu Inuvio na faktury po splatnosti a vrátí odpověď s tabulkou">
+      <div class="demo-win" aria-hidden="true">
+        <div class="demo-bar">
+          <span>AI asistent</span>
+          <span class="demo-chip">Feedco připojeno</span>
+        </div>
+        <div class="demo-chat">
+          <p class="demo-user">Které faktury má Novák s.r.o. po splatnosti?</p>
+          <p class="demo-tool">Feedco · search_invoices</p>
+          <div class="demo-answer">
+            <p>Novák s.r.o. má po splatnosti <strong>2 faktury za 84&nbsp;700&nbsp;Kč</strong>:</p>
+            <table>
+              <tr><th>Faktura</th><th>Po splatnosti</th><th class="num">Zbývá uhradit</th></tr>
+              <tr><td>2026-0398</td><td>31 dní</td><td class="num">32&nbsp;400&nbsp;Kč</td></tr>
+              <tr><td>2026-0412</td><td>14 dní</td><td class="num">52&nbsp;300&nbsp;Kč</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="demo-status">Ukázková data</div>
+      </div>
+      <div class="demo-hop" aria-hidden="true"><span>MCP</span></div>
+      <div class="demo-api" aria-hidden="true"><span><b>GET</b> /v1/invoices/search</span><span class="ok">200 OK</span></div>
+      <div class="demo-hop" aria-hidden="true"><span>Procedury v Heliosu</span></div>
+      <div class="demo-helios" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.6" rx="8" ry="3.1"/><path d="M4 5.6v12.8c0 1.72 3.58 3.1 8 3.1s8-1.38 8-3.1V5.6"/><path d="M20 12c0 1.72-3.58 3.1-8 3.1S4 13.72 4 12"/></svg>
+        Helios Inuvio
+      </div>
+    </div>
   </div>
   <div class="wrap">
     <span class="hero-label">API a MCP pro Helios Inuvio</span>
@@ -934,6 +956,7 @@ footer {
         <p class="module-text">Upgates, Shoptet a feedy dodavatelů napojíme sami, bez vývoje na vaší straně. <a href="#konektory">Více o konektorech</a></p>
       </div>
     </div>
+    <p class="hint-text" style="font-size:15px">Hledáte asistentku, která pracuje přímo v okně Heliosu? Tu dělá sesterský produkt <a href="https://ethel.cz">Ethel</a>.</p>
   </div>
 </section>
 
@@ -1049,6 +1072,14 @@ Header:  Authorization: Bearer VÁŠ_KLÍČ</pre>
       <li><p>Přístup chrání klíč, který je společný pro všechny uživatele ve firmě.</p></li>
       <li><p>Data, která si asistent načte, odcházejí poskytovateli AI, kterého používáte. Počítejte s tím při výběru oblastí.</p></li>
     </ul>
+
+    <div class="ethel-box">
+      <div>
+        <h3 class="module-title">Chcete asistentku přímo v&nbsp;Heliosu?</h3>
+        <p class="module-text">Feedco MCP přivede data z Heliosu do asistenta, kterého už používáte. <a href="https://ethel.cz">Ethel</a> je asistentka přímo v okně Heliosu Inuvio: odpovídá na dotazy nad daty, vysvětlí sestavy a po vašem potvrzení údaje i zapíše. Vyzkoušíte ji 14 dní zdarma.</p>
+      </div>
+      <a href="https://ethel.cz" class="btn ghost" role="button"><span>Podívat se na Ethel</span><svg aria-hidden="true"><use href="#arrow-right"></use></svg></a>
+    </div>
   </div>
 </section>
 
@@ -1069,6 +1100,7 @@ Header:  Authorization: Bearer VÁŠ_KLÍČ</pre>
         <p class="module-text">Ceníky a dostupnost od dodavatelů se načítají z XML nebo CSV feedů přímo do Heliosu. Feedco data přepočítá podle vašich pravidel, spáruje s vaším sortimentem a ohlídá, když dodavatel strukturu feedu změní nebo feed přestane chodit. Formát není překážka, napojíme jakýkoliv.</p>
       </div>
     </div>
+    <p class="module-text" style="max-width:68ch">Práci s doklady uvnitř Heliosu, například objednávky zboží pod minimem nebo zápis přijatých faktur z PDF, řeší připravené scénáře v <a href="https://ethel.cz/funkce/">Ethel</a>.</p>
   </div>
 </section>
 
@@ -1210,6 +1242,10 @@ Header:  Authorization: Bearer VÁŠ_KLÍČ</pre>
       <details>
         <summary>Může asistent přes MCP v Heliosu něco změnit?</summary>
         <div class="faq-a">Ve výchozím stavu ne, jen čte. Zápis se zapíná zvlášť a dnes znamená jen uložení upravené kopie tiskového formuláře. Originál formuláře zůstává beze změny.</div>
+      </details>
+      <details>
+        <summary>Jaký je rozdíl mezi Feedco MCP a Ethel?</summary>
+        <div class="faq-a">Feedco MCP připojí Helios k asistentovi, kterého už ve firmě používáte, vedle vašich ostatních nástrojů. <a href="https://ethel.cz">Ethel</a> je asistentka přímo v okně Heliosu Inuvio: zná jeho sestavy a nápovědu a po potvrzení umí údaje zapsat. Dají se používat obě zároveň, každá na jiném místě.</div>
       </details>
       <details>
         <summary>Které AI asistenty lze připojit?</summary>
