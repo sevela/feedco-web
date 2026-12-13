@@ -304,10 +304,6 @@ footer { padding: 56px 0 36px; }
 .ft-legal p + p { margin-top: 2px; }
 .ft-copy { margin-top: 2px !important; }
 
-/* modul, který je součástí jiného (API uvnitř MCP) */
-.cmod.incl { opacity: 0.7; }
-.cmod.incl .cmod-head, .cmod.incl .cmod-head input { cursor: default; }
-
 /* --- logo: SVG stejné konstrukce jako logo Ethel ---------------------------
    DM Sans 700, prostrkání -8/1000, tečka jako kruh. Měřítko je shodné
    s ethel.cz (výška 29 px v hlavičce, 41 px v patičce), šířka vychází

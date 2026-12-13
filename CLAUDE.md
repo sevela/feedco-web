@@ -94,9 +94,8 @@ v `jakubsevela-web/brand/index.html`, který je jediná verze.
 
 Statické tarify z Carrdu (LITE 490 / BASIC 2 490 / PROFI 4 490) jsou **nahrazené
 interaktivní kalkulačkou** v sekci `#tarify` (v navigaci „Ceník"). Ceny nese modulární
-model: 6 modulů (E-shop konektor, Feed konektor, Přijaté objednávky, Vydané objednávky,
-Feedco API, Feedco MCP za 2 990 Kč/měs s nasazením 14 900 Kč; MCP obsahuje API, takže se API
-při zapnutém MCP neúčtuje) × tarify Start/Standard/Profi, jednotný příplatek 990 Kč/měs (další e-shop /
+model: 5 modulů (E-shop konektor, Feed konektor, Přijaté objednávky, Vydané objednávky,
+Feedco API; MCP se od 13. 12. 2026 prodává pod Ethel jako Ethel MCP, na webu Feedca není) × tarify Start/Standard/Profi, jednotný příplatek 990 Kč/měs (další e-shop /
 +5 feedů / další API dodavatel), sleva za kombinaci (2 moduly −10 %, 3+ −15 %)
 a jednorázové nasazení (u Profi a Feedco API „od"). Data a přepočty žijí v `index.html`
 ve skriptu s `const MODULES` – kalkulačku dodal Jakub, ceny se mění jen tam.
