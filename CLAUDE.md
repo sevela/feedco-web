@@ -43,7 +43,10 @@ s `jakubsevela-web`. Barvy měň v `light.css`, hexy do stránek nepiš.
   do patičky), nikdy se nesází jako text. Je postavené stejně jako logo Ethel: DM Sans 700,
   prostrkání −8/1000, tečka jako kruh r 80,81 se spodní hranou na −12, výřez 720 + 12.
   Měřítko je shodné s ethel.cz (výška 29 px v hlavičce, 41 px v patičce).
-  Favicony zatím nesou starý monogram ve Space Grotesk.
+  Ikony: `feedco-icon-light.svg` (zelená dlaždice, bílé „f.“), `feedco-icon-small.svg` (optická
+  varianta pro 16–32 px), `/favicon.svg` (znak bez dlaždice, barva podle režimu prohlížeče).
+  `favicon.ico` a `apple-touch-icon.png` generuje `npm run build:icons`, `og-image.png`
+  `npm run build:og` (šablona `scripts/og-image.html` si schéma bere z `index.html`).
 - **Radius:** tlačítka 7 px, karty 14 px.
 - **Patička:** tmavá inkoustová plocha, v ní zůstává světlá limetka.
 

@@ -72,6 +72,7 @@ try {
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${port}/scripts/og-image.html`, { waitUntil: 'networkidle0' });
   await page.evaluateHandle('document.fonts.ready');
+  await page.evaluate(() => window.ogReady); // šablona si schéma dotahuje z index.html
   await page.screenshot({ path: OUT, type: 'png' });
   console.log('zapsáno', path.relative(ROOT, OUT));
 } finally {

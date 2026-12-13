@@ -761,11 +761,11 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
     <div class="cols">
       <div class="stack">
         <h3 class="module-title">Feedco API</h3>
-        <p class="module-text">REST API nad Heliosem pro e-shopy mimo Upgates a Shoptet: katalog, sklad, ceny a zakládání objednávek. Integraci si podle <a href="https://docs.feedco.cz">dokumentace</a> udělá dodavatel vašeho e-shopu, provoz a podporu API držíme my.</p>
+        <p class="module-text">REST API nad Heliosem Inuvio pro e-shop, vlastní aplikaci nebo jiný firemní systém. Pokrývá objednávky, produkty, sklad a ceny, organizace, kontakty, aktivity, faktury a tiskové formuláře. Integraci si podle <a href="https://docs.feedco.cz">dokumentace API</a> udělá váš vývojář nebo dodavatel, provoz a podporu API držíme my.</p>
       </div>
       <div class="stack">
         <h3 class="module-title">Feedco MCP</h3>
-        <p class="module-text">Připojení AI asistenta k datům z Heliosu přes otevřený standard MCP. Zeptáte se v chatu a odpověď přijde z vašich objednávek, faktur a skladu. Běží na vašem serveru a ve výchozím stavu jen čte. Stojí 2&nbsp;990&nbsp;Kč měsíčně a Feedco API je v ceně.</p>
+        <p class="module-text">Připojení AI asistenta k datům z Heliosu přes otevřený standard MCP. Zeptáte se v chatu a odpověď přijde z vašich objednávek, faktur a skladu. Běží na vašem serveru. Stojí 2&nbsp;990&nbsp;Kč měsíčně a Feedco API je v ceně.</p>
       </div>
     </div>
   </div>
@@ -1105,10 +1105,10 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
     },
     {
       id: 'api', name: 'Feedco API',
-      desc: 'REST API nad Heliosem pro napojení jakéhokoliv e-shopu. Integraci proti API si dělá dodavatel vašeho e-shopu podle naší dokumentace.',
+      desc: 'REST API nad Heliosem pro e-shop, vlastní aplikaci nebo jiný systém. Integraci si podle <a href="https://docs.feedco.cz">dokumentace API</a> udělá váš vývojář nebo dodavatel.',
       tiers: [
         { id: 'flat', name: 'Měsíční fee', price: 1490, impl: 9900, implFrom: true,
-          feats: ['katalog, sklad a ceny z Heliosu', 'zakládání objednávek do Heliosu', 'žádné omezení e-shopové platformy', 'provoz a podpora API v ceně'] }
+          feats: ['objednávky, produkty, sklad a ceny', 'organizace, kontakty, aktivity a faktury', 'tiskové formuláře', 'libovolný počet napojených systémů', 'provoz a podpora API v ceně'] }
       ],
       param: null
     },
@@ -1118,7 +1118,7 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
       note: 'včetně Feedco API',
       tiers: [
         { id: 'flat', name: 'Měsíční fee', price: 2990, impl: 14900,
-          feats: ['dotazy na objednávky, sklad, faktury a zákazníky', 'úpravy vzhledu tiskových formulářů', 've výchozím stavu jen čtení', 'Feedco API v ceně'] }
+          feats: ['dotazy na objednávky, sklad, faktury a zákazníky', 'úpravy vzhledu tiskových formulářů', 'Feedco API v ceně'] }
       ],
       param: null
     }
@@ -1239,7 +1239,7 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
       return; // anchor sám doscrolluje na #kontakt
     }
     var head = e.target.closest && e.target.closest('[data-toggle]');
-    if (head && !e.target.closest('.cmod-body')) {
+    if (head && !e.target.closest('.cmod-body') && !e.target.closest('a')) {
       var id = head.getAttribute('data-toggle');
       if (included(id)) return;
       state[id].on = !state[id].on;
