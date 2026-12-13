@@ -37,10 +37,13 @@ s `jakubsevela-web`. Barvy měň v `light.css`, hexy do stránek nepiš.
   na světlém podkladu text neunese.
 - **Tlačítka:** hlavní plné (`.btn`), vedlejší obrysové (`.btn.ghost`), malé `.btn.small`.
 - **Typografie:** Segoe UI se systémovým fallbackem, nadpisy řez 650 se záporným
-  prostrkáním. Space Grotesk **jen** pro wordmark (proto se dál načítá `/brand/fonts.css`).
+  prostrkáním. `/brand/fonts.css` se dál načítá, ale stránky z něj už žádné písmo nepoužívají.
 - **Eyebrow:** nad nadpisem každé sekce štítek `<p class="eyebrow">` s linkou.
-- **Wordmark:** `feedco<span class="dot">.</span>` – tečka na konci, bold 700,
-  `font-size: 1.25em`. Monogram pro čtvercové formáty: `f.`
+- **Logo:** jen SVG z `/brand/logos/` (`feedco-light.svg` do hlavičky, `feedco-on-dark.svg`
+  do patičky), nikdy se nesází jako text. Je postavené stejně jako logo Ethel: DM Sans 700,
+  prostrkání −8/1000, tečka jako kruh r 80,81 se spodní hranou na −12, výřez 720 + 12.
+  Měřítko je shodné s ethel.cz (výška 29 px v hlavičce, 41 px v patičce).
+  Favicony zatím nesou starý monogram ve Space Grotesk.
 - **Radius:** tlačítka 7 px, karty 14 px.
 - **Patička:** tmavá inkoustová plocha, v ní zůstává světlá limetka.
 
@@ -78,12 +81,6 @@ newsletter vznikne, přidat sem i na ostatní dva weby.
 Kontaktní e-mail se řídí doménou webu: `kontakt@feedco.cz` zde, na ethel.cz `info@ethel.cz`.
 Telefon a LinkedIn jsou společné.
 
-### Wordmark v hlavičce
-
-Wordmark je **jen v hlavičce**, ne v heru – H1 je propozice stránky, ne logo.
-Pozor na specificitu: `.topnav ul a` (ne `.topnav a`), jinak mono a uppercase styl
-navigačních odkazů přebije wordmark a ten se vykreslí velkými písmeny v DM Mono.
-
 ### Když měníš tokeny
 
 `brand/tokens.css` je shodný ve všech třech repech (`jakubsevela-web`, `feedco-web`,
@@ -94,8 +91,9 @@ v `jakubsevela-web/brand/index.html`, který je jediná verze.
 
 Statické tarify z Carrdu (LITE 490 / BASIC 2 490 / PROFI 4 490) jsou **nahrazené
 interaktivní kalkulačkou** v sekci `#tarify` (v navigaci „Ceník"). Ceny nese modulární
-model: 5 modulů (E-shop konektor, Feed konektor, Přijaté objednávky, Vydané objednávky,
-Feedco API) × tarify Start/Standard/Profi, jednotný příplatek 990 Kč/měs (další e-shop /
+model: 6 modulů (E-shop konektor, Feed konektor, Přijaté objednávky, Vydané objednávky,
+Feedco API, Feedco MCP za 2 990 Kč/měs s nasazením 14 900 Kč; MCP obsahuje API, takže se API
+při zapnutém MCP neúčtuje) × tarify Start/Standard/Profi, jednotný příplatek 990 Kč/měs (další e-shop /
 +5 feedů / další API dodavatel), sleva za kombinaci (2 moduly −10 %, 3+ −15 %)
 a jednorázové nasazení (u Profi a Feedco API „od"). Data a přepočty žijí v `index.html`
 ve skriptu s `const MODULES` – kalkulačku dodal Jakub, ceny se mění jen tam.

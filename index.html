@@ -629,7 +629,7 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
 
 <nav class="topnav">
   <div class="wrap">
-    <a class="wordmark-sm" href="#home" aria-label="feedco.cz">feedco<span class="dot">.</span></a>
+    <a class="wordmark-sm" href="#home" aria-label="feedco.cz"><img src="/brand/logos/feedco-light.svg" alt="Feedco" width="142" height="29"></a>
     <ul>
       <li><a href="#home">Domů</a></li>
       <li><a href="#funkce">Funkce</a></li>
@@ -681,9 +681,9 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
          <circle class="ring2" cx="260" cy="260" r="116"/>
          <circle class="ring" cx="260" cy="260" r="102" stroke-dasharray="2 13"/>
          <circle class="coreC" cx="260" cy="260" r="78"/>
-         <g class="mark" transform="translate(220.5,294.8)">
-           <text class="fmark" x="0" y="0" font-size="102">f</text>
-           <circle class="fdot" cx="64" cy="-10.38" r="12.25"/>
+         <g class="mark" transform="translate(229.8,295.4) scale(0.1,-0.1)">
+           <path class="fmark" d="M89 0V549Q89 612 110.0 649.0Q131 686 170.5 703.0Q210 720 263 720H325V605H283Q251 605 237.5 592.5Q224 580 224 549V0ZM20 391V504H333V391Z"/>
+           <circle class="fdot" cx="504.0" cy="68.8" r="80.81"/>
          </g>
 
          <g class="is-target helios">
@@ -734,7 +734,7 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
   <div class="wrap stack">
     <p class="eyebrow">Funkce</p>
     <h2 class="section-title">Co Feedco umí</h2>
-    <p class="section-intro">Pět modulů, které pokrývají tok dat mezi Heliosem, e-shopem a dodavateli. Každý řeší jednu část provozu a platí se zvlášť. Začnete tím, co vás pálí nejvíc, další moduly přidáte, až budou potřeba. Cenu si spočítáte v <a href="#tarify">kalkulačce níže</a>.</p>
+    <p class="section-intro">Šest modulů, které pokrývají tok dat mezi Heliosem, e-shopem a dodavateli. Každý řeší jednu část provozu a platí se zvlášť. Začnete tím, co vás pálí nejvíc, další moduly přidáte, až budou potřeba. Cenu si spočítáte v <a href="#tarify">kalkulačce níže</a>.</p>
 
     <div class="cols" style="margin-top:16px">
       <div class="stack">
@@ -758,9 +758,15 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
       </div>
     </div>
 
-    <div class="api-box">
-      <h3 class="module-title">Feedco API</h3>
-      <p class="module-text">REST API nad Heliosem pro e-shopy mimo Upgates a Shoptet: katalog, sklad, ceny a zakládání objednávek. Integraci si podle <a href="https://docs.feedco.cz">dokumentace</a> udělá dodavatel vašeho e-shopu, provoz a podporu API držíme my.</p>
+    <div class="cols">
+      <div class="stack">
+        <h3 class="module-title">Feedco API</h3>
+        <p class="module-text">REST API nad Heliosem pro e-shopy mimo Upgates a Shoptet: katalog, sklad, ceny a zakládání objednávek. Integraci si podle <a href="https://docs.feedco.cz">dokumentace</a> udělá dodavatel vašeho e-shopu, provoz a podporu API držíme my.</p>
+      </div>
+      <div class="stack">
+        <h3 class="module-title">Feedco MCP</h3>
+        <p class="module-text">Připojení AI asistenta k datům z Heliosu přes otevřený standard MCP. Zeptáte se v chatu a odpověď přijde z vašich objednávek, faktur a skladu. Běží na vašem serveru a ve výchozím stavu jen čte. Stojí 2&nbsp;990&nbsp;Kč měsíčně a Feedco API je v ceně.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -998,7 +1004,7 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
 <footer>
   <div class="wrap">
     <div class="ft-head">
-      <a class="wordmark-ft" href="#home">feedco<span class="dot">.</span></a>
+      <a class="wordmark-ft" href="#home"><img src="/brand/logos/feedco-on-dark.svg" alt="Feedco" width="203" height="41"></a>
     </div>
 
     <div class="ft-top">
@@ -1105,8 +1111,21 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
           feats: ['katalog, sklad a ceny z Heliosu', 'zakládání objednávek do Heliosu', 'žádné omezení e-shopové platformy', 'provoz a podpora API v ceně'] }
       ],
       param: null
+    },
+    {
+      id: 'mcp', name: 'Feedco MCP',
+      desc: 'Připojení AI asistenta k datům z Heliosu. Feedco API je v ceně.',
+      note: 'včetně Feedco API',
+      tiers: [
+        { id: 'flat', name: 'Měsíční fee', price: 2990, impl: 14900,
+          feats: ['dotazy na objednávky, sklad, faktury a zákazníky', 'úpravy vzhledu tiskových formulářů', 've výchozím stavu jen čtení', 'Feedco API v ceně'] }
+      ],
+      param: null
     }
   ];
+
+  // API je součástí MCP: když je MCP zapnuté, API se samostatně neúčtuje
+  function included(id) { return id === 'api' && state.mcp.on; }
 
   var state = {};
   MODULES.forEach(function (m) {
@@ -1120,7 +1139,7 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
   function calc() {
     var rows = [], subtotal = 0, impl = 0, implFrom = false;
     MODULES.forEach(function (m) {
-      var s = state[m.id]; if (!s.on) return;
+      var s = state[m.id]; if (!s.on || included(m.id)) return;
       var t = tierOf(m);
       var extra = 0, extraLabel = null;
       if (m.param && (!m.param.onlyTier || m.param.onlyTier === s.tier)) {
@@ -1130,7 +1149,7 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
       subtotal += t.price + extra;
       impl += t.impl;
       if (t.implFrom) implFrom = true;
-      rows.push({ name: m.name, tier: t.name, single: m.tiers.length === 1, price: t.price, extra: extra, extraLabel: extraLabel });
+      rows.push({ name: m.name, tier: t.name, single: m.tiers.length === 1, price: t.price, extra: extra, extraLabel: extraLabel, note: m.note || null });
     });
     var count = rows.length;
     var discPct = count >= 3 ? 15 : count === 2 ? 10 : 0;
@@ -1164,11 +1183,12 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
           '<button type="button" aria-label="Přidat" data-step="1" data-mod="' + m.id + '"' + (locked ? ' disabled' : '') + '>+</button>' +
           '</div></div>';
       }
-      return '<div class="cmod' + (s.on ? ' on' : '') + '" id="cmod-' + m.id + '">' +
+      var incl = included(m.id);
+      return '<div class="cmod' + (incl ? ' incl' : s.on ? ' on' : '') + '" id="cmod-' + m.id + '">' +
         '<div class="cmod-head" data-toggle="' + m.id + '">' +
-        '<input type="checkbox"' + (s.on ? ' checked' : '') + ' data-check="' + m.id + '" aria-label="Zapnout modul ' + m.name + '">' +
+        '<input type="checkbox"' + (s.on || incl ? ' checked' : '') + (incl ? ' disabled' : '') + ' data-check="' + m.id + '" aria-label="Zapnout modul ' + m.name + '">' +
         '<div><h3 class="module-title">' + m.name + '</h3>' +
-        '<p class="module-text cmod-desc">' + m.desc + '</p></div></div>' +
+        '<p class="module-text cmod-desc">' + (incl ? 'Je součástí Feedco MCP, samostatně se neúčtuje.' : m.desc) + '</p></div></div>' +
         '<div class="cmod-body"><div class="ctiers' + (m.tiers.length === 1 ? ' single' : '') + '">' + tiers + '</div>' + param + '</div></div>';
     }).join('');
   }
@@ -1184,6 +1204,7 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
     }
     var lines = c.rows.map(function (r) {
       return '<div class="cs-line"><span class="l">' + r.name + (r.single ? '' : ' · ' + r.tier) +
+        (r.note ? '<span class="sub">' + r.note + '</span>' : '') +
         (r.extraLabel ? '<span class="sub">' + r.extraLabel + ' (+' + fmt(r.extra) + ')</span>' : '') +
         '</span><span class="r">' + fmt(r.price + r.extra) + '</span></div>';
     }).join('');
@@ -1202,7 +1223,7 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
     var c = calc();
     return 'Mám zájem o Feedco v této sestavě:\n\n' +
       c.rows.map(function (r) {
-        return '- ' + r.name + (r.single ? '' : ' (' + r.tier + ')') + (r.extraLabel ? ' + ' + r.extraLabel : '') + ': ' + fmt(r.price + r.extra) + '/měs';
+        return '- ' + r.name + (r.single ? '' : ' (' + r.tier + ')') + (r.note ? ', ' + r.note : '') + (r.extraLabel ? ' + ' + r.extraLabel : '') + ': ' + fmt(r.price + r.extra) + '/měs';
       }).join('\n') + '\n' +
       (c.discPct > 0 ? 'Sleva za kombinaci: -' + c.discPct + ' %\n' : '') +
       'Měsíčně celkem: ' + fmt(c.total) + ' bez DPH\n' +
@@ -1220,6 +1241,7 @@ footer { padding: 56px 0 64px; border-top: 1px solid var(--border); background: 
     var head = e.target.closest && e.target.closest('[data-toggle]');
     if (head && !e.target.closest('.cmod-body')) {
       var id = head.getAttribute('data-toggle');
+      if (included(id)) return;
       state[id].on = !state[id].on;
       render(); return;
     }
