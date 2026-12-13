@@ -226,3 +226,84 @@ footer a:focus-visible { outline-color: var(--accent-l); }
 #funkce .cols > .stack { background: var(--card); border-radius: var(--radius-card); padding: 24px; }
 #funkce .cols > .stack > * + * { margin-top: 10px; }
 #funkce .module-text { font-size: 15px; }
+
+/* ==========================================================================
+   Rozměry dorovnané podle změřené ethel.cz (1440 px): logo, hlavička,
+   rytmus nadpisů, karty, formulář, patička. Čísla v komentářích jsou
+   hodnoty z ethel.css.
+   ========================================================================== */
+
+/* okraj 32 px, pod 850 px 20 px */
+@media (max-width: 850px) { .wrap { padding: 0 20px; } }
+
+/* logo: Ethel má v hlavičce obrázek 105 × 29 px, tomu odpovídá písmo 40 px;
+   v patičce 150 px na šířku = písmo 56 px */
+.wordmark-sm { font-size: 40px; }
+.wordmark-ft { font-size: 56px; }
+@media (max-width: 600px) { .wordmark-ft { font-size: 49px; } }
+
+/* hlavička: výška 82 px, mezery 26 px, odkazy po 25 px */
+.topnav .wrap { min-height: 82px; padding-top: 0; padding-bottom: 0; gap: 26px; }
+.topnav ul { gap: 25px; }
+@media (max-width: 850px) { .topnav .wrap { min-height: 76px; } }
+@media (max-width: 560px) { .topnav .wrap { padding-top: 16px; padding-bottom: 16px; } }
+
+/* hero: odsazení 56 / 72 px, text od horní hrany, tlačítka 44 px pod textem,
+   grafika ve sloupci 1.1fr vpravo (stejná levá i pravá hrana jako okno Ethel) */
+#home { align-items: flex-start; padding: 56px 0 72px; }
+#home .btn-row { margin-top: 44px; gap: 16px 22px; }
+.hero-visual { left: calc(50% - 25px); right: max(32px, calc((100% - 1120px) / 2)); }
+.hero-visual .hero-art { width: min(100%, 520px); }
+@media (min-width: 821px) { #home { min-height: 632px; } }
+@media (min-width: 1500px) { #home { padding-block: 100px; } }
+@media (max-width: 820px) { #home { padding: 48px 0 56px; } .hero-visual { left: auto; right: auto; } }
+@media (max-width: 600px) { #home { padding-top: 36px; } }
+
+/* hlava bloku: eyebrow 18 px nad nadpisem, úvod 16 px pod ním, obsah 36 px pod hlavou */
+.stack > .eyebrow + * { margin-top: 18px; }
+.stack > .section-title + :is(.section-intro, .note) { margin-top: 16px; }
+.stack > :is(.section-intro, .note) + *,
+.stack > .section-title + :not(.section-intro):not(.note) { margin-top: 36px !important; }
+.stack > .section-title + .ticks { margin-top: 24px !important; }
+
+/* karty: odsazení 24 px, text 15/1.7, mezera 20 px */
+.module-text, .faq .faq-a { font-size: 15px; }
+.csum, .quote-card { padding: 24px; }
+.ref-grid { gap: 20px; }
+.ticks li, .ticks.lg li { font-size: 16px; line-height: 1.65; }
+.cs-line, .cs-impl, .cs-empty, .cs-total .label, .cparam label { font-size: 15px; }
+.cs-note, .cs-line .sub, .cparam .hint, .ct-price span { font-size: 13px; }
+
+/* kontakt: sloupce s mezerou 20 px, karta 28 px, pole 15/1.5 s odsazením 11 × 12,
+   popisek 13/600, tlačítko přes celou šířku */
+.contact-split { gap: 20px; }
+.contact-split > .stack > .contact-phone { margin-top: 48px !important; }
+.contact-split .contact-phone .note { margin-top: 12px !important; }
+.contact-form label { font-size: 13px; }
+.contact-form input[type="text"], .contact-form input[type="email"],
+.contact-form input[type="tel"], .contact-form textarea { font-size: 15px; line-height: 1.5; padding: 11px 12px; border-color: var(--border); background: var(--bg); }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { background: var(--card); }
+.contact-form textarea { min-height: 125px; }
+.contact-form .submit-row { flex-direction: column; align-items: stretch; gap: 14px; margin-top: 18px; }
+.contact-form button[type="submit"] { justify-content: center; padding: 13px 16px; line-height: 1.65; }
+.contact-form .privacy-note { font-size: 13px; line-height: 1.5; color: var(--text-2); }
+
+/* cookie lišta: řádek, 13 px, odsazení 16 × 20 */
+.cookie-banner { left: 16px; right: 16px; bottom: 16px; max-width: 640px; padding: 16px 20px; flex-direction: row; align-items: center; gap: 18px; }
+.cookie-banner-text { line-height: 1.6; }
+.cookie-banner-actions { flex: none; gap: 8px; flex-wrap: nowrap; }
+@media (max-width: 600px) { .cookie-banner { flex-direction: column; align-items: flex-start; } }
+
+/* patička: odsazení 56 / 36 px, text 14 px, právní řádky 12 px */
+footer { padding: 56px 0 36px; }
+.ft-head { margin-bottom: 20px; }
+.ft-tagline, .ft-name { font-size: 14px; line-height: 1.65; }
+.ft-desc { font-size: 13px; }
+.ft-legal { margin-top: 30px; }
+.ft-legal p { font-size: 12px; line-height: 1.6; color: var(--text-3); }
+.ft-legal p + p { margin-top: 2px; }
+.ft-copy { margin-top: 2px !important; }
+
+/* modul, který je součástí jiného (API uvnitř MCP) */
+.cmod.incl { opacity: 0.7; }
+.cmod.incl .cmod-head, .cmod.incl .cmod-head input { cursor: default; }
