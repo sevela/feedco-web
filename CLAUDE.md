@@ -7,12 +7,10 @@ prolinkovaný s [jakubsevela.cz](https://jakubsevela.cz), nikoli pod ním.
 
 ## Stav
 
-Web odešel z Carrdu na GitHub Pages a **je přestylovaný podle grafického manuálu**
-(dark-first paleta, limetkový akcent, Lora + DM Sans + DM Mono, tónovaná tlačítka,
-radius 8/12, kontejner `--content-max`, fonty self-hostované). Naposledy sjednoceno
-s manuálem **v1.6** (26. 7. 2026): hero má jednotnou stavbu z hubu (chip label, velké H1,
-dvě CTA, ~84vh) a tarify jsou tři price-cards podle sekce 09 manuálu.
-Tokeny se berou z `/brand/tokens.css`, žádné hexy natvrdo.
+Web odešel z Carrdu na GitHub Pages. **Od 13. 12. 2026 má světlý design podle ethel.cz**
+(viz Vizuální systém); texty se při redesignu neměnily, přibyly jen štítky sekcí
+a tlačítko „Získat nabídku“ v hlavičce. Stránka `/nahled/` je rozpracovaná nová
+textace (API a MCP) ve stejném stylu, s vlastní kopií světlé vrstvy přímo ve stránce.
 
 **Obsahová revize je nasazená od 22. 11. 2026.** Hlavní stránka vznikla z náhledu `/nahled/`
 (27. 7. 2026): přepsané texty modulů, karta Feedco API, sekce „Jak probíhá nasazení“, FAQ,
@@ -24,22 +22,27 @@ Pořadí dotahování webů je hub → feedco → ethel.
 
 ## Vizuální systém
 
-Tokeny jsou v **`/brand/tokens.css`**. Kompletní manuál v tomhle repu **není** –
-žije na jednom místě: <https://jakubsevela.cz/brand/> (zdroj `sevela/jakubsevela-web`, `brand/index.html`).
-Tady je jen `tokens.css`, protože ho web reálně načítá.
-Nikdy nepiš hexy natvrdo – `index.html` už je na tokenech postavený.
+**Od 13. 12. 2026 je web ve světlém motivu podle ethel.cz** (světlé plochy, Segoe UI,
+střídání bílých a šedých bloků, tmavá patička). Dřívější tmavý motiv podle manuálu
+na jakubsevela.cz/brand/ tady už neplatí.
 
-- **Dark-first.** Pozadí `--bg` / `--bg-alt`, karty `--card`.
-- **Accent = limetková `#9ed455`.** Barva jen v akcentech (tečka, CTA, odkazy, ikony stavu),
-  nikdy jako plocha na pozadí.
-- **Buttony tónované:** 12 % podklad + 35 % border, text v light odstínu. Hover 18 % / 50 %.
-  Plné barevné plochy jsou zakázané.
-- **Typografie:** Lora (nadpisy) / DM Sans (text a UI) / DM Mono (detaily) /
-  Space Grotesk **jen** pro wordmark a monogram.
+Motiv nese **`/brand/light.css`**. Načítá se za `/brand/tokens.css` a za styly stránky
+a přepisuje je (tokeny i komponenty). `tokens.css` zůstává beze změny, protože je sdílený
+s `jakubsevela-web`. Barvy měň v `light.css`, hexy do stránek nepiš.
+
+- **Plochy:** stránka `--bg`, bílé bloky a karty `--card`, šedé bloky `--bg-alt`.
+  Sekce se střídají bílá / šedá; na šedém bloku jsou karty bez rámečku.
+- **Značka = zelená `--brand` `#4A7A1C`** (text, odkazy, plná tlačítka, ikony).
+  Limetka `--accent` `#86BF3A` jen na tečku ve wordmarku, linky a drobné prvky,
+  na světlém podkladu text neunese.
+- **Tlačítka:** hlavní plné (`.btn`), vedlejší obrysové (`.btn.ghost`), malé `.btn.small`.
+- **Typografie:** Segoe UI se systémovým fallbackem, nadpisy řez 650 se záporným
+  prostrkáním. Space Grotesk **jen** pro wordmark (proto se dál načítá `/brand/fonts.css`).
+- **Eyebrow:** nad nadpisem každé sekce štítek `<p class="eyebrow">` s linkou.
 - **Wordmark:** `feedco<span class="dot">.</span>` – tečka na konci, bold 700,
   `font-size: 1.25em`. Monogram pro čtvercové formáty: `f.`
-- **Radius:** tlačítka 8 px, karty 12 px.
-- **Kontrast:** text na tónované ploše vždy v `--accent-l`. `--text-2` nepoužívat pod 14 px.
+- **Radius:** tlačítka 7 px, karty 14 px.
+- **Patička:** tmavá inkoustová plocha, v ní zůstává světlá limetka.
 
 ### Sdílená patička
 
